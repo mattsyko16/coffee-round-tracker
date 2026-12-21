@@ -16,6 +16,14 @@
 @media(max-width:420px){.drink-list{padding:10px}.drink-row{gap:7px;grid-template-columns:minmax(0,1fr) minmax(105px,.7fr)}}
 
 /* Shared drink price list */
+.spend-summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;margin-bottom:8px;border-radius:14px;background:#f4e6d6;color:var(--coffee-dark)}
+.spend-summary span{font-size:14px;font-weight:700}.spend-summary strong{font-size:24px;white-space:nowrap}
+.spend-row{padding:13px 0;border-bottom:1px solid var(--line)}.spend-row:last-child{border-bottom:0}
+.spend-heading{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.spend-heading strong:last-child{white-space:nowrap}
+.spend-archived{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.spend-track{height:9px;border-radius:99px;background:#f0e7dd;overflow:hidden;margin:8px 0 4px}
+.spend-bar{height:100%;border-radius:99px;background:var(--coffee)}
+.spend-detail{font-size:13px;color:var(--muted)}
 .price-panel{margin-top:5px}
 .drink-price-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(230px,2fr) auto;align-items:end;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .drink-price-row strong{align-self:center;overflow-wrap:anywhere}

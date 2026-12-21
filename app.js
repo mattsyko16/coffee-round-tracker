@@ -190,6 +190,33 @@ function renderLeaderboard() {
   }
 }
 
+function renderSpendDashboard() {
+  const host = $('spend-dashboard'); host.replaceChildren();
+  const balances = [...state.snapshot.balances].sort((a,b) =>
+    b.spent_pence - a.spent_pence || nameOf(a.person_id).localeCompare(nameOf(b.person_id)));
+  const groupTotal = state.snapshot.rounds.reduce((sum, round) => sum + round.cost_pence, 0);
+  const summary = node('div', 'spend-summary');
+  summary.append(node('span', '', 'Group total paid'), node('strong', '', money(groupTotal)));
+  host.append(summary);
+  if (!balances.length) { host.append(node('p', 'empty', 'Add people to see their running totals.')); return; }
+  const highestPaid = Math.max(1, ...balances.map(item => item.spent_pence));
+  for (const item of balances) {
+    const person = state.snapshot.people.find(p => p.id === item.person_id);
+    const row = node('div', 'spend-row');
+    const heading = node('div', 'spend-heading');
+    const name = node('strong', '', person?.name || 'Unknown');
+    if (person && !person.active) name.append(node('span', 'spend-archived', 'Archived'));
+    heading.append(name, node('strong', '', money(item.spent_pence)));
+    const track = node('div', 'spend-track'); track.setAttribute('aria-hidden', 'true');
+    const bar = node('div', 'spend-bar');
+    bar.style.width = `${Math.max(0, Math.min(100, item.spent_pence / highestPaid * 100))}%`;
+    track.append(bar);
+    row.append(heading, track, node('div', 'spend-detail',
+      `${item.bought} rounds bought · Fair share ${money(item.share_pence)}`));
+    host.append(row);
+  }
+}
+
 function renderHistory() {
   const host = $('history'); host.replaceChildren();
   const rounds = [...state.snapshot.rounds].sort((a,b) => b.round_date.localeCompare(a.round_date) || b.created_at.localeCompare(a.created_at));
@@ -226,7 +253,7 @@ function render() {
   for (const person of active()) { const option = node('option','',person.name); option.value = person.id; buyer.append(option); }
   buyer.value = active().some(p => p.id === prior) ? prior : '';
   renderDrinkRows('round'); renderDrinkRows('historic');
-  renderPeople(); renderLeaderboard(); renderHistory(); renderPriceList();
+  renderPeople(); renderLeaderboard(); renderSpendDashboard(); renderHistory(); renderPriceList();
   $('version-label').textContent = `Version ${state.snapshot.version}`;
   $('migration-preview').hidden = !state.prepared;
   connection('Live', 'live'); show('board');

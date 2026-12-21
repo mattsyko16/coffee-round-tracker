@@ -72,8 +72,9 @@
         </div>
         <div>
           <section class="panel" aria-labelledby="leaderboard-title"><div class="section-head"><span class="step">04</span><div><h3 id="leaderboard-title">Leaderboard</h3><p>Positive means paid ahead. Negative means behind.</p></div></div><div id="leaderboard"></div></section>
-          <section class="panel" aria-labelledby="history-title"><div class="section-head"><span class="step">05</span><div><h3 id="history-title">History</h3><p>Every entry can be checked or removed.</p></div></div><div id="history"></div></section>
-          <section class="panel" aria-labelledby="backup-title"><div class="section-head"><span class="step">06</span><div><h3 id="backup-title">Backups & migration</h3><p>Keep a copy of the board’s data.</p></div></div>
+          <section class="panel" aria-labelledby="spend-title"><div class="section-head"><span class="step">05</span><div><h3 id="spend-title">Spend dashboard</h3><p>Running totals from every recorded round. Paid is what someone covered for the group; fair share is their cost of attending.</p></div></div><div id="spend-dashboard"></div></section>
+          <section class="panel" aria-labelledby="history-title"><div class="section-head"><span class="step">06</span><div><h3 id="history-title">History</h3><p>Every entry can be checked or removed.</p></div></div><div id="history"></div></section>
+          <section class="panel" aria-labelledby="backup-title"><div class="section-head"><span class="step">07</span><div><h3 id="backup-title">Backups & migration</h3><p>Keep a copy of the board’s data.</p></div></div>
             <div class="stack-actions"><button id="export" class="button-light" type="button">Download live backup</button><button id="import-local" class="button-light" type="button">Find old data on this device</button><button id="import-file-button" class="button-light" type="button">Import backup file</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
             <div id="migration-preview" class="migration-preview" hidden></div>
             <p class="small">Import is available to the first member who joins and only while this board is empty. It never removes the old data on your phone.</p>
@@ -81,7 +82,7 @@
         </div>
       </div>
       <section class="panel price-panel" aria-labelledby="prices-title">
-        <div class="section-head"><span class="step">07</span><div><h3 id="prices-title">Drink prices</h3><p>Shared prices for everyone. Changing a price only affects new rounds.</p></div></div>
+        <div class="section-head"><span class="step">08</span><div><h3 id="prices-title">Drink prices</h3><p>Shared prices for everyone. Changing a price only affects new rounds.</p></div></div>
         <p id="price-message" class="message" role="status"></p>
         <div id="drink-price-list"></div>
         <form id="drink-add-form" class="drink-add-form">
